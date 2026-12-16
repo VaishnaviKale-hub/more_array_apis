@@ -9,7 +9,4 @@ const orderBy = function (items, selectValue, direction) {
   );
 };
 
-console.log(orderBy(["ant", "elephant", "cat"], (word) => word.length, "desc"));
-console.log(orderBy([4, 2, 6, 8], (num) => num, "asc"));
-
 module.exports = { orderBy };

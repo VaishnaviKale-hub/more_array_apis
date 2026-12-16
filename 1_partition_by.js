@@ -18,8 +18,6 @@ const partitionBy = function (items, selectKey) {
   return array;
 };
 
-console.log(partitionBy(items, isEven));
-
 module.exports = {
   isEven,
   partitionBy,
