@@ -1,13 +1,10 @@
 const distinct = function (items) {
-  const unique = [];
-
-  for (const item of items) {
-    if (!unique.includes(item)) {
-      unique.push(item);
+  return items.reduce((acc, item) => {
+    if (!acc.includes(item)) {
+      acc.push(item);
     }
-  }
-
-  return unique;
+    return acc;
+  }, []);
 };
 
 module.exports = { distinct };

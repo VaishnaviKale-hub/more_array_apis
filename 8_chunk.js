@@ -1,10 +1,17 @@
 const chunk = function (items, size) {
-  const array = [];
+  return items.reduce((acc, item, index) => {
+    const newArrayLength = Math.ceil(items.length / size);
 
-  for (let i = 0; i < items.length; i += size) {
-    array.push(items.slice(i, i + size));
-  }
-  return array;
+    if (index === newArrayLength - 1) {
+      acc.push(items.slice(index * size));
+    } else if (index < newArrayLength - 1) {
+      acc.push(items.slice(index * size, index * size + size));
+    }
+
+    return acc;
+  }, []);
 };
+
+console.log(chunk([1, 2, 3, 4, 5], 3));
 
 module.exports = { chunk };

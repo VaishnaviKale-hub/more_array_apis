@@ -61,6 +61,7 @@ describe("intersection", () => {
   it("should return array with elements are present in second array", () => {
     assert.deepStrictEqual(intersection([3, 1, 2, 1], [2, 3]), [3, 2]);
   });
+
   it("should return array with elements are present in second array", () => {
     assert.deepStrictEqual(intersection([3, 1, 3, 2], [2, 3, 4]), [3, 2]);
   });
@@ -98,6 +99,13 @@ describe("pick", () => {
 describe("chunk", () => {
   it("should return chunk size arrays by odd and even", () => {
     assert.deepStrictEqual(chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]);
+  });
+
+  it("should return chunk size arrays by odd and even", () => {
+    assert.deepStrictEqual(chunk([1, 2, 3, 4], 2), [
+      [1, 2],
+      [3, 4],
+    ]);
   });
 
   it("should return empty array", () => {

@@ -1,8 +1,8 @@
 const dropWhile = function (items, predicate) {
-  for (let index = 0; index < items.length; index++) {
-    if (!predicate(items[index])) return items.slice(index);
-  }
-  return [];
+  return items.reduce((acc, item, index) => {
+    if (!predicate(item)) return items.slice(index);
+    return acc;
+  }, []);
 };
 
 module.exports = { dropWhile };

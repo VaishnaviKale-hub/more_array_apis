@@ -1,13 +1,8 @@
 const intersection = function (items, secondItems) {
-  const unique = [];
-
-  for (const item of items) {
-    if (secondItems.includes(item) && !unique.includes(item)) {
-      unique.push(item);
-    }
-  }
-
-  return unique;
+  return items.reduce((acc, item) => {
+    if (secondItems.includes(item) && !acc.includes(item)) acc.push(item);
+    return acc;
+  }, []);
 };
 
 module.exports = { intersection };

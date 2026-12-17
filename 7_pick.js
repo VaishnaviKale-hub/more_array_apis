@@ -1,12 +1,10 @@
 const pick = function (object, keys) {
-  const obj = {};
-
-  for (const key of keys) {
+  return keys.reduce((acc, key) => {
     if (key in object) {
-      obj[key] = object[key];
+      acc[key] = object[key];
     }
-  }
-  return obj;
+    return acc;
+  }, {});
 };
 
 module.exports = { pick };
